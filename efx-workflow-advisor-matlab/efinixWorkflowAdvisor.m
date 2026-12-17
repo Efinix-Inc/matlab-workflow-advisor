@@ -1,4 +1,3 @@
-% Version: 1.0.2
 function efinixWorkflowAdvisor(~)
 
     sessionStart = datetime('now', ...
@@ -172,7 +171,7 @@ function efinixWorkflowAdvisor(~)
         'Position', [10 10 400 180], ...
         'ColumnName', {'Resource','Usage','Available','Utilization'}, ... % Adjust column names as necessary
         'RowName', []);
-    
+
     % Create uitable for timing information
     timingInformationTable = uitable(outputPanel, ...
         'Position', [420 10 320 180], ...
@@ -273,7 +272,7 @@ function efinixWorkflowAdvisor(~)
             try
                 hdlset_param(selectedModel, paramName, paramValue);
                 invalidateProject();
-                updateOutputTextArea(sprintf('Set "%s" to "%s.\n', paramName, num2str(paramValue)));
+                updateOutputTextArea(sprintf('Set "%s" to "%s".\n', paramName, num2str(paramValue)));
             catch ME
                 updateOutputTextArea(sprintf('Error - Failed to set parameter:\n'));
                 updateOutputTextArea(ME.message);
@@ -438,7 +437,7 @@ function efinixWorkflowAdvisor(~)
             end
             %updateOutputTextArea(sprintf('%s\n', char(py.sys.path)));
             if sysMod.path.count(sitePackages) == 0
-                sysMod.path.append(sitePackages);             
+                sysMod.path.append(sitePackages);
             end
             dbModule = py.importlib.import_module('pydevicedb');
             db = dbModule.EFXDeviceDatabase();
@@ -604,35 +603,6 @@ function efinixWorkflowAdvisor(~)
         saveEfinityPath(efinityPath);
     end
 
-%    % Open the local selector guide PDF
-%    function openSelectorGuide_localcopy(~, ~)
-%
-%        switch lower(selectedFamily)
-%            case 'titanium'
-%                pdfFile = 'titanium-selector-guide-v3.7.pdf';
-%            case 'topaz'
-%                pdfFile = 'topaz-selector-guide-v1.7.pdf';
-%            case 'trion'
-%                pdfFile = 'trion-selector-guide-v3.6.pdf';
-%            otherwise
-%                updateOutputTextArea(sprintf( ...
-%                    'No selector guide configured for family "%s".', selectedFamily));
-%                return;
-%        end
-%        scriptDir = fileparts(mfilename('fullpath'));
-%        fullPdfPath = fullfile(scriptDir, 'reference', pdfFile);
-%        if ~isfile(fullPdfPath)
-%            fullPdfPath = fullfile(scriptDir, pdfFile);
-%        end
-%       
-%        if isfile(fullPdfPath)
-%            open(fullPdfPath);
-%        else
-%            updateOutputTextArea(sprintf('Error - PDF file "%s" not found:\n',pdfFile));
-%            % uialert(fig, ['PDF file not found: ', pdfFile], 'Error');
-%        end
-%    end
-
     % Open the URL to selector guide PDF
 	function openSelectorGuide(~, ~)
 		switch lower(strtrim(selectedFamily))
@@ -681,7 +651,7 @@ function efinixWorkflowAdvisor(~)
         try
             if ~isempty(pathProjectXML) && ~isempty(efinityPath)
                 updateOutputTextArea(sprintf('Open Project in Efinity.\n\n'));
-                [status,cmdout] = runOpenProject(pathProjectXML, efinityPath, false);
+                [status, cmdout] = runOpenProject(pathProjectXML, efinityPath, false);
                 if status ~= 0
                     updateOutputTextArea('Error:\n');
                     updateOutputTextArea(cmdout);
@@ -690,7 +660,7 @@ function efinixWorkflowAdvisor(~)
                     % updateOutputTextArea(sprintf('Project opens.\n'));
                 end
             else
-                updateOutputTextArea(sprintf('Error: Project XML path or Efinity path is not set.\n'))
+                updateOutputTextArea(sprintf('Error: Project XML path or Efinity path is not set.\n'));
                 % uialert(fig, 'Project XML path or Efinity path is not set.', 'Error');
             end
         catch ME
@@ -704,49 +674,48 @@ function efinixWorkflowAdvisor(~)
     function runSynthesisCB(~, ~)
         try
             if ~isempty(pathProjectXML) && ~isempty(efinityPath)
-                updateOutputTextArea(sprintf('Start synthesis.\n\n'))
-                [status,cmdout] = runSynthesis(pathProjectXML, efinityPath, false);
+                updateOutputTextArea(sprintf('Start synthesis.\n\n'));
+                [status, cmdout] = runSynthesis(pathProjectXML, efinityPath, false);
                 if status ~= 0
                     updateOutputTextArea(sprintf('Error:\n'));
                     updateOutputTextArea(cmdout);
                 else
                     updateOutputTextArea(cmdout);
-                    updateOutputTextArea(sprintf('\nSynthesis done.\n'))
+                    updateOutputTextArea(sprintf('\nSynthesis done.\n'));
                 end
             else
                 updateOutputTextArea(sprintf('Error: Project XML path or Efinity path is not set.\n\n'));
                 % uialert(fig, 'Project XML path or Efinity path is not set.', 'Error');
             end
         catch ME
-            updateOutputTextArea(sprintf('Error - Failed to run synthesis:\n')); 
+            updateOutputTextArea(sprintf('Error - Failed to run synthesis:\n'));
             updateOutputTextArea(ME.message);
             % uialert(fig, ['Failed to run synthesis: ', ME.message], 'Error');
         end
     end
 
     % Run Implementation
-    function runImplementationCB(~, ~)        
+    function runImplementationCB(~, ~)
         try
             if ~isempty(pathProjectXML) && ~isempty(efinityPath)
-                updateOutputTextArea(sprintf('Start implementation.\n\n'))
-                [status,cmdout] = runImplementation(pathProjectXML, efinityPath, false);
+                updateOutputTextArea(sprintf('Start implementation.\n\n'));
+                [status, cmdout] = runImplementation(pathProjectXML, efinityPath, false);
                 if status ~= 0
                     updateOutputTextArea(sprintf('Error:\n'));
                     updateOutputTextArea(cmdout);
                 else
                     updateOutputTextArea(cmdout);
-                    updateOutputTextArea(sprintf('\nImplementation done.\n'))
+                    updateOutputTextArea(sprintf('\nImplementation done.\n'));
                 end
             else
                 updateOutputTextArea(sprintf('Error: Project XML path or Efinity path is not set.\n\n'));
                 % uialert(fig, 'Project XML path or Efinity path is not set.', 'Error');
             end
         catch ME
-            updateOutputTextArea(sprintf('Error - Failed to run implementation:\n'))
+            updateOutputTextArea(sprintf('Error - Failed to run implementation:\n'));
             updateOutputTextArea(ME.message);
             % uialert(fig, ['Failed to run implementation: ', ME.message], 'Error');
         end
-    
     end
 
     % Callback for Update Results
@@ -759,31 +728,21 @@ function efinixWorkflowAdvisor(~)
             try
                 [resourceUtilization, timingInformation] = runGetReportInfo(selectedModel, device_info);
                 updateOutputTextArea(sprintf('Update results successful.\n'));
-    
+
                 % Update the uitable with resource utilization data
                 resourceUtilizationTable.Data = resourceUtilization;
-    
+
                 % Update the uitable with timing information data
                 timingInformationTable.Data = timingInformation;
-    
             catch ME
                 updateOutputTextArea(sprintf('Failed to update results:\n'));
                 updateOutputTextArea(ME.message);
-                
-                                    
-    
-            if ~isempty(ME.stack)
-        
-                failedLine = ME.stack(1).line;
-                failedFile = ME.stack(1).name;
-        
-        
-                fprintf('Error occurred in file: %s at line: %d\n', failedFile, failedLine);
-        
-           else
-                fprintf('Error: %s (No stack trace available)\n', ME.message);
-           end
-           
+                if ~isempty(ME.stack)
+                    fprintf('Error occurred in file: %s at line: %d\n', ...
+                        ME.stack(1).name, ME.stack(1).line);
+                else
+                    fprintf('Error: %s (No stack trace available)\n', ME.message);
+                end
             end
         else
             updateOutputTextArea(sprintf('No model selected to update results.\n'));

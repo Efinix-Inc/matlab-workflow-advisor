@@ -26,6 +26,7 @@
 - [Appendix B - Troubleshooting and Debug Methods](#appendix-b---troubleshooting-and-debug-methods)
 - [Appendix C - Known Limitations](#appendix-c---known-limitations)
 - [Important Links](#important-links)
+- [Trademarks & Disclaimer](#trademarks--disclaimer)
 
 ## 1. Overview
 
@@ -33,11 +34,10 @@ Efinix® Workflow Advisor is a MathWorks® MATLAB® Graphical User Interface (GU
 
 ## 2. Prerequisites
 
-This example uses the follow system setup:
+This example uses the following system setup:
 
 1. A Host System with
-   - Ubuntu 22.04.5 LTS with at least 250 GB of Storage Space
-   - Python 3.0 Release
+   - Ubuntu 22.04.5 LTS
    - EFINIX® Efinity® IDE 2026.1.132 Release
    - MATLAB® R2025b Update-3 Installation
 
@@ -90,13 +90,15 @@ This example uses the follow system setup:
    | 6. HDL Parameters and Code Generation | Configure and generate HDL. |
    | 7.1 Select The Installation Directory | Select the Efinity® installation folder. |
    | 7.2 Select The Target FPGA | Select the Efinix® FPGA family, device, and timing model.|
-   | 7.3 Open The Selector Guide | Guides to select an Efinix® FPGA Device |
+   | 7.3 Open The Selector Guide | Open the online Efinix® FPGA Device Selector Guide. |
    | 7.4 Create The Project | Create an Efinity® project. |
-   | 8. Synthesis, Implementation, and Results  | Run synthesis and implementation. |
-   | 9. Update Results Tables  | Update and review the results. |
-   | 10. Saved Settings and Session Behavior | Saving executed session information |
+   | 7.5 Open The Project (Optional) | Open the generated project in the Efinity® IDE. |
+   | 8. Synthesis, Implementation, and Results | Run synthesis and implementation. |
+   | 9. Update Results Tables | Update and review the results. |
+   | 10. Saved Settings and Session Behavior | Save and reload session settings. |
+   | 11. Export Output and Results | Export log output and result tables to a text file. |
 
-   The are also three Appendix sections to provide useful insights and debug methods:
+   There are also three Appendix sections to provide useful insights and debug methods:
    - Appendix A - Files and Folders Referenced by Efinix® Workflow Advisor
    - Appendix B - Troubleshooting and Debug Methods
    - Appendix C - Known Limitations
@@ -139,7 +141,7 @@ matlab
 2. In the MATLAB® Command Window, run:
 
    ```matlab
-   # Run in MATLAB Terminal:
+   % Run in MATLAB Command Window:
 
    efinixWorkflowAdvisor
    ```
@@ -152,7 +154,7 @@ The Efinix® Workflow Advisor window will be launched, it contains four workflow
 
 ### 4.1 Startup Behavior
 
-If there is an existing saved Matlab setting file `efinitySettings.mat` found in MATLAB's current folder. Efinix Workflow will load the mat file and uses the previously-saved setting. If the file is not available, the Efinix Workflow Advisor will start afresh and requires user to input settings.
+If an existing saved MATLAB® settings file `efinitySettings.mat` is found in MATLAB's current folder, Efinix® Workflow Advisor loads the `.mat` file and applies the previously saved settings. If the file is not available, Efinix® Workflow Advisor starts fresh and requires the user to enter settings.
 
 ## 5. Simulink Model Selection
 
@@ -248,7 +250,7 @@ The script attempts to:
 5. Query visible families, devices, and timing models.
 6. Populate the FPGA dropdowns.
 
-Example of Loading the Efinity Installtion path and Loading the FPGA information:
+Example of loading the Efinity® installation path and FPGA information:
 
 ![efinitydir](docs/images/7-efinixsel.png)
 
@@ -272,11 +274,9 @@ Changing the family refreshes the device and timing-model choices. Changing the 
 
 ### 7.3 Open The Selector Guide (Optional)
 
-Click **Open Selector Guide** to view an Efinix® FPGA Device Selector Guide in internet browser. The Selector Guides are PDF and downloadable.
+Click **Open Device Guide** to view an Efinix® FPGA Device Selector Guide in your web browser. The Selector Guides are downloadable PDFs hosted on the Efinix® website.
 
 ![selector_guide](docs/images/11-selguide.png)
-
-**Note:** If the internet is not available, you may view the Selector Guide PDFs in the "reference" folder, but the guides may not be the latest version.
 
 ### 7.4 Create The Project
 
@@ -374,10 +374,10 @@ messages and result tables to a text file.
 | `*.slx` | Selected with the file browser | Simulink model. |
 | `pydevicedb.py` on Linux | Recursive search under `<Efinity path>/lib` | Python device database interface. |
 | `pydevicedb.py` on Windows | `<Efinity path>/python311/Lib/site-packages/devicedb/` | Python device database interface. |
-| Titanium selector guidance | URL and PDF in the `reference` folder | Optional device reference. |
-| Topaz selector guidance | URL and PDF in the `reference` folder | Optional device reference. |
-| Trion selector guidance | URL and PDF in the `reference` folder | Optional device reference. |
-| Generated project XML | Returned by `genEfinityXML` | Project used for opening and building. |
+| Titanium Selector Guide | [Online PDF](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=TiSEL) | Optional device reference. |
+| Topaz Selector Guide | [Online PDF](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=TzSEL) | Optional device reference. |
+| Trion Selector Guide | [Online PDF](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=TRIONSEL) | Optional device reference. |
+| Generated project XML | Returned by `runGenEfinityXML` | Project used for opening and building. |
 
 **Note:** The script also refers to `<Efinity path>/lib`, `<Efinity path>/lib/python3.11`, and a `site-packages/devicedb` folder when preparing library and Python search paths. Some paths assume Python 3.11.
 
@@ -399,7 +399,7 @@ Check both the advisor's Output panel and MATLAB's Command Window.
 Commands to check for a helper function's location:
 
 ```matlab
-which genEfinityXML -all
+which runGenEfinityXML -all
 which runOpenProject -all
 which runSynthesis -all
 which runImplementation -all
@@ -414,13 +414,21 @@ which runGetReportInfo -all
 | Model changes made outside the advisor are not automatically tracked. | Regenerate HDL and recreate the project after making external design or configuration changes. |
 | HDL diary updates replace output contents. | Earlier messages may disappear during HDL generation; copy important messages before starting another run. |
 | Build and report details are delegated to external helpers. | Review the helpers before documenting exact artifacts, report locations, or build stages. |
+| Build and project-opening helpers target Linux (`bash` and `setup.sh`). | Full end-to-end execution (Open Project, Synthesis, Implementation) is currently supported on Linux (Ubuntu). Windows is not yet supported for these stages. |
 
 
 ## Important Links
 
 * [EFINIX® Efinity Support Center](https://www.efinixinc.com/support/index.php)
 * [EFINIX® Efinity 2026.1.132 IDE and RISC-V IDE Downloads](https://www.efinixinc.com/support/efinity.php)
-* [Mathworks® MATLAB and Simulink](https://www.mathworks.com/products/matlab.html)
+* [MathWorks® MATLAB and Simulink](https://www.mathworks.com/products/matlab.html)
 * [Canonical Ubuntu 22.04.5 LTS](https://ubuntu.com/)
+
+
+## Trademarks & Disclaimer
+
+EFINIX®, Efinity®, Titanium™, Topaz™, and Trion® are trademarks or registered trademarks of Efinix, Inc.
+
+MathWorks®, MATLAB®, and Simulink® are registered trademarks of The MathWorks, Inc. Ubuntu® is a registered trademark of Canonical Ltd. All other trademarks are the property of their respective owners.
 
 **Disclaimer:** The images in this document are intended for reference purposes only. They may not represent the exact appearance, behavior, or responses of the software during actual operation.

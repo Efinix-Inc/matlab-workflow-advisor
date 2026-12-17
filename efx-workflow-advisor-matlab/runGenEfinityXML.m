@@ -29,7 +29,7 @@ currentDateTime = datetime('now');
 unixTimestamp = posixtime(currentDateTime);
 project_info.last_change = num2str(unixTimestamp,10);
 
-project_info.sw_version = '2024.1.163';
+project_info.sw_version = '2026.1.132';
 
 header = '<?xml version="1.0" encoding="UTF-8"?>';
 projectPre = '<efx:project';
@@ -84,7 +84,7 @@ switch hdlget_param(model,'TargetLanguage')
         fprintf(fh,'        <efx:top_vhdl_arch name=""/>\n');
     otherwise
         fclose(fh);
-        error('Only VHDL or Verilog are supported for synthesis with Efinity.')
+        error('Only VHDL or Verilog are supported for synthesis with Efinity.');
 end
 fprintf(fh,'    </efx:design_info>\n');
 

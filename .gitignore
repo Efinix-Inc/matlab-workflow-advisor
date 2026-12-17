@@ -1,0 +1,27 @@
+# MATLAB & Simulink generated files
+*.asv
+*.autosave
+*.m~
+*.mat
+*.mex*
+*.slxc
+slprj/
+hdlsrc/
+
+# Efinix Workflow Advisor generated outputs
+efinitySettings.mat
+efinixCMD_prj/
+efinity_prj/
+run_synthesis.sh
+run_implementation.sh
+run_openproject.sh
+EfinixWorkflow_Report_*.txt
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

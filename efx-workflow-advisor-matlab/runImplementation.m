@@ -1,11 +1,12 @@
-function [status,cmdout] = runImplementation(pathProjectXML,toolpath,printStatus)
+function [status, cmdout] = runImplementation(pathProjectXML, toolpath, printStatus)
 
 if nargin < 3
     printStatus = true;
 end
+
 [projectDirectory, xmlFileName] = fileparts(pathProjectXML);
 currentDirectory = pwd;
-cd(projectDirectory)
+cd(projectDirectory);
 
 fh = fopen('run_implementation.sh','wt');
 fprintf(fh,'#!/usr/bin/bash\n');
@@ -22,16 +23,18 @@ fprintf(fh,'%s\n',implementationCommand);
 
 fclose(fh);
 if printStatus
-    fprintf('Start implementation.\n\n')
+    fprintf('Start implementation.\n\n');
 end
+
 [status,cmdout] = system('/usr/bin/bash run_implementation.sh');
 cd(currentDirectory) 
+
 if printStatus
     if status ~= 0
-       error(cmdout)
-       
+        error(cmdout);
     else
-        disp(cmdout)
-        fprintf('Implementation done.\n')
+        disp(cmdout);
+        fprintf('Implementation done.\n');
     end
 end
+
